@@ -4229,6 +4229,7 @@ for (const adjustment of adminAdjustments || []) {
   )
   .map((row, index) => ({
     rank: index + 1,
+    user_id: row.user_id, 
     username: row.username,
     win_cards: row.win_cards,
     points: Math.round(row.points * 100) / 100
