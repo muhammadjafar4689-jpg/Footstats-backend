@@ -2836,7 +2836,7 @@ app.get("/api/my-cards", async (req, res) => {
     }
 
     const cards = await supabaseRequest(
-      `prediction_entries?user_id=eq.${encodeURIComponent(user.id)}&select=id,picks,points,point,status,result,created_at,settled_at,points_awarded&order=created_at.desc&limit=100`,
+      `prediction_entries?user_id=eq.${encodeURIComponent(user.id)}&select=id,picks,points,point,status,result,created_at,settled_at,points_awarded,ticket_probability&order=created_at.desc&limit=100`, 
       { method: "GET" }
     );
 
