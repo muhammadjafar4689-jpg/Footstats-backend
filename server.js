@@ -3093,16 +3093,26 @@ app.post("/api/cards", async (req, res) => {
       pick.odds = trustedOdds;
       pick.price = trustedOdds;
     }
+        // Calculate overall probability using backend-verified odds.
+    const totalOdds = picks.reduce(
+      (product, pick) => product * pick.odds,
+      1
+    );
+
+    const ticketProbability = Number(
+      (100 / totalOdds).toFixed(6)
+    );
 
     console.log("[CARDS] All picks verified. Attempting to save card."); 
     const card = await supabaseRequest(
       "rpc/submit_prediction_card",
       {
         method: "POST",
-        body: {
+       body: {
           p_user_id: user.id,
-          p_picks: picks
-        }
+          p_picks: picks,
+          p_ticket_probability: ticketProbability
+                }
       }
     );
 
